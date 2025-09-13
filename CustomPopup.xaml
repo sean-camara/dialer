@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="MAUIApp3.CustomPopup">
+
+    <Frame BackgroundColor="White"
+           CornerRadius="12"
+           Padding="16"
+           WidthRequest="300"
+           HasShadow="True">
+
+        <VerticalStackLayout Spacing="10" HorizontalOptions="FillAndExpand">
+            <Label x:Name="TitleLabel"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="Start" />
+
+            <Label x:Name="MessageLabel"
+                   FontSize="14"
+                   TextColor="Black"
+                   HorizontalOptions="Start" />
+
+            <HorizontalStackLayout HorizontalOptions="End" Padding="0,8,0,0">
+                <Button Text="OK"
+                        Clicked="OnCloseClicked"
+                        BackgroundColor="#4facfe"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Padding="12,6" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Frame>
+</toolkit:Popup>

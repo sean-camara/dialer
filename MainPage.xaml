@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="MAUIApp3.MainPage">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="Transparent"
+                                   StatusBarStyle="LightContent" />
+    </ContentPage.Behaviors>
+
+    <Grid Padding="20,10,20,20">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#4facfe" Offset="0.0" />
+                <GradientStop Color="#00f2fe" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <VerticalStackLayout Spacing="12"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Grid.Row="1">
+
+            <Frame CornerRadius="12"
+                   Padding="0"
+                   BackgroundColor="White"
+                   HasShadow="True"
+                   WidthRequest="300"
+                   HeightRequest="50"
+                   HorizontalOptions="Center">
+
+                <Entry x:Name="PhoneNum"
+                       Placeholder="Enter phone number"
+                       Keyboard="Telephone"
+                       TextColor="Black"
+                       HorizontalTextAlignment="Center"
+                       FontSize="16"
+                       PlaceholderColor="Gray"
+                       BackgroundColor="Transparent"
+                       TextChanged="PhoneNum_TextChanged" />
+            </Frame>
+
+            <Label x:Name="FormattedPreview"
+                   FontSize="14"
+                   TextColor="White"
+                   IsVisible="False"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Dial"
+                    Clicked="OnDialAsync"
+                    BackgroundColor="#4facfe"
+                    TextColor="White"
+                    CornerRadius="12"
+                    WidthRequest="300" />
+
+            <Label x:Name="ValidationLabel"
+                   FontSize="14"
+                   TextColor="Red"
+                   IsVisible="False"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
